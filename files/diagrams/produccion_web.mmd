@@ -1,19 +1,19 @@
 C4Container
-    title Producción Web & Servicios de Negocio — Diagrama de Contenedores
+    title Producción Web y Servicios de Negocio — Diagrama de Contenedores
 
     UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")
 
-    Person(usuario, "Usuario / Cliente", "Acceso al portafolio web o al sistema de gestión comercial")
+    Person(usuario, "Usuario / Cliente", "Acceso al portafolio web o a la plataforma de gestión comercial Tamias")
 
-    System_Ext(cloudflare, "Cloudflare", "DNS, protección perimetral DDoS y túnel cifrado (Cloudflare Tunnel)")
+    System_Ext(cloudflare, "Cloudflare", "DNS, protección perimetral DDoS y túnel cifrado mediante Cloudflare Tunnel")
 
-    Container(gateway, "Gateway de Producción", "LXC / Nginx Reverse Proxy", "Punto de entrada perimetral seguro y enrutamiento interno por host/dominio")
+    Container(gateway, "Gateway de Producción", "LXC / Nginx Reverse Proxy", "Punto de entrada perimetral seguro y enrutamiento interno por host o dominio")
 
     Container(portfolio, "Servidor Web Portafolio", "LXC", "Aloja y sirve los activos estáticos del portafolio mediante Nginx")
 
-    Container(inventario, "Sistema de Gestión e Inventario", "LXC / .NET & PyTorch", "Gestión de compras, ventas, catálogo, reportes e inferencia local de IA")
+    Container(inventario, "Tamias - App y API", "LXC / Docker — .NET 8, React y PyTorch", "Plataforma multi-tenant de gestión comercial e inventario con inferencia local")
 
-    ContainerDb(database, "Base de Datos de Negocio", "LXC / MariaDB/PostgreSQL", "Persistencia transaccional de ventas, inventario y usuarios")
+    ContainerDb(database, "Base de Datos Tamias", "LXC / PostgreSQL 16", "Persistencia aislada Schema-per-Tenant con esquemas platform y tenant_slug")
 
     Rel(usuario, cloudflare, "Accede mediante HTTPS", "HTTPS / TLS")
     Rel(cloudflare, gateway, "Túnel cifrado", "Cloudflare Tunnel")
